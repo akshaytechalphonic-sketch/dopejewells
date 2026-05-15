@@ -1,0 +1,11 @@
+Tables 
+for orders
+_____________________
+1. orders
+2. order_items
+3. sub_orders
+_______________________
+Payment
+
+paymen
+

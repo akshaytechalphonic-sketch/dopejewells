@@ -1,0 +1,55 @@
+return_requests
+
+id
+order_id (Ref:orders and col:id)
+order_items_id (Ref:order_items and col:id)
+customer_id (Ref: customers and col:id)
+type (return/replacement)
+reason_id (Ref: return_reasons and col:id)
+description
+status (requested, approved, rejected, picked, received, completed)
+refund_amount
+refund_mode (wallet/original)
+pickup_required (boolean)
+created_at
+updated_at
+
+return_request_items
+id
+return_request_id (ref:return_requests,col id)
+product_id (ref:products,col id)
+variant_id (ref:product_variants,col id)
+quantity
+
+
+return_reasons
+id
+title
+type (return/replacement/both)
+is_active
+
+return_status_history(Table)
+id
+return_request_id (ref:return_requests,col id)
+status
+updated_by (admin/vendor/system)
+remarks
+timestamp
+
+return_shipments(Table)
+return_request_id (ref:return_requests,col id)
+logistic_type (manual/api)
+courier_name
+tracking_number
+pickup_date
+delivery_date
+status
+
+refund_transactions(Table)
+id
+return_request_id (ref:return_requests,col id)
+customer_id (Ref: customers and col:id)
+amount
+mode (wallet/original)
+status (pending/processed/failed)
+payment_reference
